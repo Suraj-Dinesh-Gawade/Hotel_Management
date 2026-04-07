@@ -1,0 +1,198 @@
+#hotelname {
+  background-color: #132a13;
+  color: #ecf39e;
+}
+
+#addcustomer {
+  display: none;
+}
+#rooms {
+  display: none;
+}
+#singleperson {
+  display: none;
+}
+#couple {
+  display: none;
+}
+#threeperson {
+  display: none;
+}
+#fourperson {
+  display: none;
+}
+#members {
+  display: none;
+}
+.booked-room {
+  background-color: rgba(0, 0, 0, 0.2); /* light red */
+  border: 2px solid bLack;
+  pointer-events: none; /* optional: disable click */
+}
+
+#members {
+  display: none;
+}
+
+.inlinedivs {
+  display: inline-block;
+  vertical-align: top;
+  margin: 0 10px; /* small horizontal spacing */
+  cursor: pointer;
+}
+
+.section {
+  display: inline-block;
+  vertical-align: top;
+  margin: 0 20px;
+}
+
+.section h3 {
+  cursor: pointer;
+  text-align: center;
+}
+
+/* content always below heading */
+.section > div {
+  margin-top: 10px;
+}
+/*Add member form*/
+#addcustomer {
+  padding-top: 30px;
+}
+#name,#age,#mobile,#email,#moremembers,.extramembername,.extramemberage,
+#noofrooms,.Room,#totalprice,#checkin,#checkout 
+{
+  margin-bottom: 10px;
+  font-size: 18px;
+  border: 2px solid black;
+  border-radius: 6px;
+  font-family: Changa one;
+}
+#name {
+  margin-left: 150px;
+}
+#age {
+  margin-left: 170px;
+}
+#mobile {
+  margin-left: 130px;
+}
+#email {
+  margin-left: 145px;
+}
+#moremembers {
+  margin-left: 97px;
+  margin-bottom: 20px;
+}
+#noofrooms {
+  margin-left: 50px;
+}
+#totalprice {
+  margin-left: 50px;
+}
+#namel,
+#agel,
+#mobilel,
+#emaill,
+#moremembersl,
+#noofroomsl,
+#checkinl,
+#checkoutl {
+  font-family: DM Serif Display;
+  font-size: 30px;
+}
+.cin {
+  margin-left: 50px;
+}
+.cout {
+  margin-left: 30px;
+}
+/*buttons*/
+#fieldformember,
+#enterroomid,
+#previewprice,
+#savebtn {
+  border: 2px solid black;
+  border-radius: 20px;
+  color: black;
+  background-color: #fdf0d5;
+  font-family: Rubik Dirt;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+#savebtn {
+  margin-top: 10px;
+  margin-left: 190px;
+}
+
+.hidden {
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+}
+
+.visible {
+  visibility: visible;
+  height: auto;
+}
+
+#addmembervisible {
+  position: fixed;
+  top: 70px;
+  left: 20px;
+}
+#roomsname {
+  position: fixed;
+  top: 70px;
+  left: 280px;
+}
+#memberclick {
+  position: fixed;
+  top: 70px;
+  left: 500px;
+}
+/*table content*/
+#bookingTableBody tr.main-guest-row td {
+  background-color: #fff3cd !important;
+  padding: 12px;
+}
+
+/*Rooms style*/
+#membersselect {
+  margin: 30px 5px;
+  font-size: 20px;
+  border: 2px solid black;
+  border-radius: 8px;
+}
+.roomoptions {
+  background-color: #2f3e46;
+  color: #cad2c5;
+}
+.rooms-layout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+}
+
+#table {
+  margin-top: 40px;
+  font-size: 30px;
+  width: 90rem;
+}
+/*js table update*/
+#bdetails {
+  padding-left: 15em;
+}
+#tabledatahead {
+  padding-bottom: 10px;
+}
+#hotelimage {
+  display: none;
+}
+#himage {
+  padding-top: 70px;
+  height: 550px;
+  width: 1500px;
+}

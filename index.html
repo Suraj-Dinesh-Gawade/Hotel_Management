@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=
+DM+Serif+Display&family=Rubik+Dirt&family=Rubik+Maze&family=Changa+One"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div id="hotelname">
+        <h1 align="center">Dream Break</h1>
+      </div>
+      <div id="hotelimage" class="hotelimg">
+        <img src="himg1.jpg" id="himage" />
+      </div>
+    </header>
+    <!--Member Adding-->
+    <div class="section">
+      <h3 id="addmembervisible" class="inlinedivs">Add member</h3>
+      <div id="addcustomer" class="section-content">
+        <form>
+          <label for="name" id="namel">Name :</label>
+          <input type="text" id="name" /><br />
+          <label for="age" id="agel">Age : </label>
+          <input type="number" id="age" /><br />
+          <label for="mobile" id="mobilel">Mobile : </label>
+          <input type="number" id="mobile" /><br />
+          <label for="email" id="emaill">Email :</label>
+          <input type="email" id="email" /><br />
+
+          <label for="moremembers" id="moremembersl">Members :</label>
+          <input type="number" id="moremembers" /><br />
+          <div id="inputs"></div>
+
+          <button type="button" onClick="createInputs()" id="fieldformember">
+            Make Fields</button
+          ><br />
+          <label for="checkin" id="checkinl">Check-in Date:</label>
+          <input type="date" id="checkin" class="cin" /><br />
+
+          <label for="checkout" id="checkoutl">Check-out Date:</label>
+          <input type="date" id="checkout" class="cout" /><br />
+          <label for="noofrooms" id="noofroomsl">No of Rooms : </label>
+          <input type="number" id="noofrooms" />
+          <div id="roomid"></div>
+          <button type="button" onClick="roomids()" id="enterroomid">
+            Enter Room ID</button
+          ><br /><br />
+          <input type="number" id="totalprice" readonly />
+          <button type="button" onclick="calculateTotal()" id="previewprice">
+            Preview Price</button
+          ><br />
+          <button type="button" onclick="saveBooking()" id="savebtn">
+            Save
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!--Rooms-->
+    <div class="section">
+      <h3 id="roomsname" class="inlinedivs">Rooms</h3>
+      <div id="rooms" class="section-content">
+        <form>
+          <select id="membersselect" onchange="getValue()">
+            <option selected class="roomoptions">Select Members</option>
+            <option class="roomoptions">Single</option>
+            <option class="roomoptions">Couple</option>
+            <option class="roomoptions">Small Family(3) / 3 Members</option>
+            <option class="roomoptions">Family(4) / 4 Members</option>
+          </select>
+        </form>
+      </div>
+      <!--Single Person Rooms details-->
+      <div id="singleperson" class="rooms-layout">
+        <div class="room" data-room-id="1001" style="padding: 20px">
+          <img src="single101.jpg" />
+          <h4>Rs. 1000</h4>
+          <h4 id="0001">ID : 1001</h4>
+        </div>
+        <div class="room" data-room-id="1002" style="padding: 20px">
+          <img src="single102.jpg" />
+          <h4>Rs. 1500</h4>
+          <h4 id="0002">ID : 1002</h4>
+        </div>
+        <div class="room" data-room-id="1003" style="padding: 20px">
+          <img src="single103.jpg" />
+          <h4>Rs. 2000</h4>
+          <h4 id="0003">ID : 1003</h4>
+        </div>
+        <div class="room" data-room-id="1004" style="padding: 20px">
+          <img src="single104.jpg" />
+          <h4>Rs. 3000</h4>
+          <h4 id="0004">ID : 1004</h4>
+        </div>
+        <div class="room" data-room-id="1005" style="padding: 20px">
+          <img src="single105.jpg" />
+          <h4>Rs. 4000</h4>
+          <h4 id="1005">ID : 1005</h4>
+        </div>
+      </div>
+
+      <!--Couple Rooms-->
+      <div id="couple" class="rooms-layout">
+        <div class="room" data-room-id="2001" style="padding: 20px">
+          <img src="couple201.jpg" />
+          <h4>Rs. 2000</h4>
+          <h4 id="2001">ID : 2001</h4>
+        </div>
+        <div class="room" data-room-id="2002" style="padding: 20px">
+          <img src="couple202.jpg" />
+          <h4>Rs. 2500</h4>
+          <h4 id="2002">ID : 2002</h4>
+        </div>
+        <div class="room" data-room-id="2003" style="padding: 20px">
+          <img src="couple203.jpg" />
+          <h4>Rs. 3000</h4>
+          <h4 id="2003">ID : 2003</h4>
+        </div>
+        <div class="room" data-room-id="2004" style="padding: 20px">
+          <img src="couple204.jpg" />
+          <h4>Rs. 5000</h4>
+          <h4 id="2004">ID : 2004</h4>
+        </div>
+        <div class="room" data-room-id="2005" style="padding: 20px">
+          <img src="couple205.jpg" />
+          <h4>Rs. 7000</h4>
+          <h4 id="2005">ID : 2005</h4>
+        </div>
+      </div>
+      <!--3 person rooms-->
+      <div id="threeperson" class="rooms-layout">
+        <div class="room" data-room-id="3001" style="padding: 20px">
+          <img src="three301.jpg" />
+          <h4>Rs. 3000</h4>
+          <h4 id="3001">ID : 3001</h4>
+        </div>
+        <div class="room" data-room-id="3002" style="padding: 20px">
+          <img src="three302.jpg" />
+          <h4>Rs. 4000</h4>
+          <h4 id="3002">ID : 3002</h4>
+        </div>
+        <div class="room" data-room-id="3003" style="padding: 20px">
+          <img src="three303.jpg" />
+          <h4>Rs. 5000</h4>
+          <h4 id="3003">ID : 3003</h4>
+        </div>
+        <div class="room" data-room-id="3004" style="padding: 20px">
+          <img src="three304.jpg" />
+          <h4>Rs. 7000</h4>
+          <h4 id="3004">ID : 3004</h4>
+        </div>
+        <div class="room" data-room-id="3005" style="padding: 20px">
+          <img src="three305.jpg" />
+          <h4>Rs. 9000</h4>
+          <h4 id="3005">ID : 3005</h4>
+        </div>
+      </div>
+      <div id="fourperson" class="rooms-layout">
+        <div class="room" data-room-id="4001" style="padding: 20px">
+          <img src="four401.jpg" />
+          <h4>Rs. 4000</h4>
+          <h4 id="4001">ID : 4001</h4>
+        </div>
+        <div class="room" data-room-id="4002" style="padding: 20px">
+          <img src="four402.jpg" />
+          <h4>Rs. 5000</h4>
+          <h4 id="4002">ID : 4002</h4>
+        </div>
+        <div class="room" data-room-id="4003" style="padding: 20px">
+          <img src="four403.jpg" />
+          <h4>Rs. 7000</h4>
+          <h4 id="4003">ID : 4003</h4>
+        </div>
+        <div class="room" data-room-id="4004" style="padding: 20px">
+          <img src="four404.jpg" />
+          <h4>Rs. 9000</h4>
+          <h4 id="4004">ID : 4004</h4>
+        </div>
+        <div class="room" data-room-id="4005" style="padding: 20px">
+          <img src="four405.jpg" />
+          <h4>Rs. 11000</h4>
+          <h4 id="4005">ID : 4005</h4>
+        </div>
+      </div>
+    </div>
+
+    <!--Members Data-->
+    <div class="section">
+      <h3 onclick="loadBookings()" id="memberclick" class="inlinedivs">
+        Members
+      </h3>
+      <div id="members" class="section-content">
+        <div id="table">
+          <table border="1" width="100%">
+            <thead>
+              <tr>
+                <th colspan="5">Booking Details</th>
+              </tr>
+            </thead>
+            <tbody id="bookingTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
