@@ -175,10 +175,14 @@ function previewPrice(roomIds) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   })
-    .then((res) => res.text())
-    .then((price) => {
-      total.value = price;
-    });
+    .then(res => res.json())
+.then(data => {
+  if (data.error) {
+    alert(data.error);
+    return;
+  }
+  total.value = data.total;
+});
 }
 
 //Member saving
@@ -226,20 +230,43 @@ fetch("http://localhost:8080/booking/bookings")
     const bookedRooms = new Set();
 
     bookings.forEach(b => {
-      const rooms = b.roomIds ? JSON.parse(b.roomIds) : [];
+let rooms = b.roomIds;
+
+if (typeof rooms === "string") {
+  rooms = JSON.parse(rooms);
+}
+
+if (!Array.isArray(rooms)) {
+  rooms = [];
+      }
       rooms.forEach(id => bookedRooms.add(id));
     });
 
     // check selected rooms
- let alreadyBooked = false;
+let newCheckIn = new Date(data.checkIn);
+let newCheckOut = new Date(data.checkOut);
 
-for (let id of roomIds) {
-  if (bookedRooms.has(id)) {
-    alert("Room " + id + " already booked");
-    alreadyBooked = true;
-    break;
+let alreadyBooked = false;
+
+bookings.forEach(b => {
+const rooms = typeof b.roomIds === "string" ? JSON.parse(b.roomIds) : b.roomIds || [];
+  let oldCheckIn = new Date(b.checkIn);
+  let oldCheckOut = new Date(b.checkOut);
+
+  let overlap =
+    newCheckIn < oldCheckOut &&
+    newCheckOut > oldCheckIn;
+
+  if (overlap) {
+    for (let id of roomIds) {
+      if (rooms.includes(id)) {
+        alert("Room " + id + " already booked for selected dates");
+        alreadyBooked = true;
+        return;
+      }
+    }
   }
-}
+});
 
 if (alreadyBooked) return;
 
@@ -249,7 +276,7 @@ if (alreadyBooked) return;
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     })
-      .then((res) => res.text())
+      .then((res) => res.json())
     .then((msg) => {
   alert("Saved Successfully");
 
@@ -273,8 +300,8 @@ function loadBookings() {
       table.innerHTML = "";
 
       data.forEach((b, index) => {
-        b.roomIds = b.roomIds ? JSON.parse(b.roomIds) : [];
-        b.members = b.members ? JSON.parse(b.members) : []; // Header + remove button
+b.roomIds = typeof b.roomIds === "string" ? JSON.parse(b.roomIds) : b.roomIds || [];
+b.members = typeof b.members === "string" ? JSON.parse(b.members) : b.members || []; // Header + remove button
         table.innerHTML += `
           <tr style="background:#e3f2fd;">
             <td colspan="4" id="bdetails"><strong>Booking ${index + 1}</strong></td>
@@ -337,28 +364,77 @@ ${b.checkIn} → ${b.checkOut}
 }
 
 function markBookedRooms() {
+  let checkIn = document.getElementById("checkin").value;
+  let checkOut = document.getElementById("checkout").value;
+
+  if (!checkIn || !checkOut) {
+  fetch("http://localhost:8080/booking/bookings")
+    .then(res => res.json())
+    .then(bookings => {
+
+      document.querySelectorAll(".room").forEach(roomDiv => {
+        roomDiv.classList.remove("booked-room");
+      });
+
+      bookings.forEach(b => {
+        let rooms = b.roomIds;
+
+        if (typeof rooms === "string") {
+          rooms = JSON.parse(rooms);
+        }
+
+        if (!Array.isArray(rooms)) {
+          rooms = [];
+        }
+
+        rooms.forEach(id => {
+          const roomDiv = document.querySelector(
+            `.room[data-room-id="${String(id)}"]`
+          );
+          if (roomDiv) {
+            roomDiv.classList.add("booked-room");
+          }
+        });
+
+      });
+
+    });
+
+  return;
+}
+  let newCheckIn = new Date(checkIn);
+  let newCheckOut = new Date(checkOut);
+
   fetch("http://localhost:8080/booking/bookings")
     .then((res) => res.json())
     .then((bookings) => {
-      const bookedRooms = new Set();
 
-      bookings.forEach((b) => {
-        const rooms = b.roomIds ? JSON.parse(b.roomIds) : [];
-        rooms.forEach((id) => bookedRooms.add(id));
+      document.querySelectorAll(".room").forEach(roomDiv => {
+        roomDiv.classList.remove("booked-room");
       });
 
-      document.querySelectorAll(".room").forEach((roomDiv) => {
-        const roomId = Number(roomDiv.dataset.roomId);
+      bookings.forEach((b) => {
+const rooms = typeof b.roomIds === "string" ? JSON.parse(b.roomIds) : b.roomIds || [];
+        let oldCheckIn = new Date(b.checkIn);
+        let oldCheckOut = new Date(b.checkOut);
 
-        if (bookedRooms.has(roomId)) {
-          roomDiv.classList.add("booked-room");
-        } else {
-          roomDiv.classList.remove("booked-room");
+        let overlap =
+          newCheckIn < oldCheckOut &&
+          newCheckOut > oldCheckIn;
+
+        if (overlap) {
+         rooms.forEach(id => {
+  const roomDiv = document.querySelector(
+    `.room[data-room-id="${String(id)}"]`
+  );
+            if (roomDiv) {
+              roomDiv.classList.add("booked-room");
+            }
+          });
         }
       });
     });
 }
-
 window.onload = () => {
   loadBookings();
   markBookedRooms();
@@ -395,3 +471,6 @@ tableshowbtn.ondblclick = () => {
   memberadd.style.display = "block";
   hotelimage.style.display = "block";
 };
+
+document.getElementById("checkin").addEventListener("change", markBookedRooms);
+document.getElementById("checkout").addEventListener("change", markBookedRooms);

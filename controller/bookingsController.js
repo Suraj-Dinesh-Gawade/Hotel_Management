@@ -34,19 +34,54 @@ export const previewPrice = (req, res) => {
     if (days <= 0) {
         return res.send("Invalid Dates");
     }
-   
+   const newCheckIn = new Date(checkIn);
+const newCheckOut = new Date(checkOut);
+
+db.query("SELECT * FROM bookings", (err, results) => {
+  if (err) return res.send("0");
+
+  for (let b of results) {
+let rooms = b.roomIds;
+
+if (typeof rooms === "string") {
+  rooms = JSON.parse(rooms);
+}
+
+if (!Array.isArray(rooms)) {
+  rooms = [];
+}
+    const oldCheckIn = new Date(b.checkIn);
+    const oldCheckOut = new Date(b.checkOut);
+
+    const overlap =
+      newCheckIn < oldCheckOut &&
+      newCheckOut > oldCheckIn;
+
+    if (overlap) {
+      for (let id of roomIds) {
+        if (rooms.includes(id)) {
+            return res.json({ error: "Room already booked for selected dates" });
+        }
+      }
+    }
+  }
+
+  // keep price calculation below
     let dailyTotal = 0;
     for (let id of roomIds) {
         dailyTotal += roomPrice[id] || 0;
     }
     const total = dailyTotal * days;
-    res.send(total.toString());
+    res.json({ total });
+});
 };
-
 
 //save bookings
 export const saveBooking = (req, res) => {
     const { name, age, mobile, email, checkIn, checkOut, members, roomIds } = req.body;
+    if (!name || !mobile || !checkIn || !checkOut || !roomIds || roomIds.length === 0) {
+    return res.status(400).send("Missing required fields");
+}
     let inDate = new Date(checkIn);
     let outDate = new Date(checkOut);
     if (inDate > outDate) {
@@ -67,6 +102,40 @@ export const saveBooking = (req, res) => {
     //sql connection
     const sql = `INSERT INTO bookings(name,age,mobile,email,checkIn,checkOut,members,roomIds,totalPrice)
                 VALUES(?,?,?,?,?,?,?,?,?)`;
+    
+const newCheckIn = new Date(checkIn);
+const newCheckOut = new Date(checkOut);
+
+db.query("SELECT * FROM bookings", (err, results) => {
+  if (err) return res.status(500).send("DB error");
+
+  for (let b of results) {
+    let rooms = b.roomIds;
+
+if (typeof rooms === "string") {
+  rooms = JSON.parse(rooms);
+}
+
+if (!Array.isArray(rooms)) {
+  rooms = [];
+}
+    const oldCheckIn = new Date(b.checkIn);
+    const oldCheckOut = new Date(b.checkOut);
+
+    const overlap =
+      newCheckIn < oldCheckOut &&
+      newCheckOut > oldCheckIn;
+
+    if (overlap) {
+      for (let id of roomIds) {
+        if (rooms.includes(id)) {
+            return res.status(400).send("Room already booked for selected dates");
+        }
+      }
+    }
+  }
+
+  // keep your INSERT query here
     db.query(sql, [
         booking.name,
         booking.age,
@@ -82,6 +151,7 @@ export const saveBooking = (req, res) => {
             return res.status(500).json({ Error: "Error occured in database", err });
         }
         res.status(200).json({ message: "Booking Saved Succefully" });
+    });
     });
 }
 

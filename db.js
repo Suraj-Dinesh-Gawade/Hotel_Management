@@ -1,4 +1,6 @@
 import mysql from "mysql2";
+import dotenv from "dotenv";
+dotenv.config();
 
 const db = mysql.createConnection({
     host: process.env.DB_HOST,
@@ -10,6 +12,7 @@ const db = mysql.createConnection({
 db.connect((err) => {
     if (err) {
         console.log("DB connection Failed");
+        console.log(err);
     }
     else {
         console.log("MySQL connected");
