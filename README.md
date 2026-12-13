@@ -26,11 +26,11 @@ Base URL: `http://localhost:8080/booking`
 
 ## Screenshots
 <!-- Replace with your actual screenshot filenames inside the screenshots/ folder -->
-![Home Page](Screenshots/HomePage.png)
-![Booking Form](Screenshots/booking.png)
-![Rooms](Screenshots/rooms_two.png)
-![Rooms Family](Screenshots/room_four.png)
-![Data](Screenshots/data.png)
+![Home Page](Screenshot/HomePage.png)
+![Booking Form](Screenshot/booking.png)
+![Rooms](Screenshot/rooms_two.png)
+![Rooms Family](Screenshot/room_four.png)
+![Data](Screenshot/data.png)
 
 
 ## How to Run Locally
