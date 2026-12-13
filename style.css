@@ -136,22 +136,32 @@
   visibility: visible;
   height: auto;
 }
+#addmembervisible,
+#roomsname,
+#memberclick {
+  display: inline-block;
+  margin-top: 15px;
+  margin-left: 20px;
+  margin-right: 120px;
+  cursor: pointer;
+}
 
 #addmembervisible {
-  position: fixed;
+  position: absolute;
   top: 70px;
   left: 20px;
 }
 #roomsname {
-  position: fixed;
+  position: absolute;
   top: 70px;
   left: 280px;
 }
 #memberclick {
-  position: fixed;
+  position: absolute;
   top: 70px;
   left: 500px;
 }
+
 /*table content*/
 #bookingTableBody tr.main-guest-row td {
   background-color: #fff3cd !important;

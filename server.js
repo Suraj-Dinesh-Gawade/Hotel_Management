@@ -12,6 +12,8 @@ app.use(express.json());
 //preview price
 app.use("/booking", routes);
 
-app.listen(process.env.PORT, () => {
-    console.log("Server started");
+const runningPort = process.env.PORT;
+
+app.listen(runningPort, () => {
+    console.log("Server started on port", runningPort);
 });
